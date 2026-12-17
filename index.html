@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>쏙싹 - 쏙 버리면, 싹 자란다</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="쏙싹 홈"><span class="logo-mark">✳</span> 쏙싹</a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#home" class="nav-link active" data-page="home"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path class="cut" d="M10 21v-6h4v6"/></svg></span>홈</a>
+      <a href="#calendar" class="nav-link" data-page="calendar"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4"/><path class="cut" d="M3 10h18"/></svg></span>달력</a>
+      <a href="#plant" class="nav-link" data-page="plant"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 13C12 8 8.500 5.500 3 5.500 3 10.500 6.500 13 12 13z"/><path d="M12 11c0-4.500 3.500-7.500 9-7.500 0 5-3.500 7.500-9 7.500z"/><path d="M12 11v10M7 21h10"/></svg></span>나의 식물</a>
+      <a href="#mypage" class="nav-link" data-page="mypage"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c0-4.500 3.500-6.500 8-6.500s8 2 8 6.500z"/></svg></span>마이페이지</a>
+    </nav>
+    <div class="header-level"><span>MY LEVEL</span><strong id="headerLevel">LV. 1</strong></div>
+  </header>
+
+  <main>
+    <section class="page active" id="homePage" data-page="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE ACTION, A GREENER EARTH</p>
+          <h1>오늘의 작은 실천이<br><em>내일의 숲</em>이 됩니다.</h1>
+          <p class="hero-description">버려지는 순간을 다시 쓰임으로 바꿔보세요.<br>당신의 작은 분리배출이 지구에 초록을 더합니다.</p>
+          <a href="#recycle" class="primary-button">오늘의 분리배출 시작하기 <span>→</span></a>
+          <div class="hero-note"><span class="note-dot"></span> 하나씩, 천천히. 지속 가능한 습관을 만들어요.</div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="나의 현황">
+        <article class="today-card">
+          <div>
+            <p class="eyebrow">TODAY'S MISSION</p>
+            <h2 id="todayTitle">오늘의 첫 분리배출을 해보세요</h2>
+            <p id="todayText">한 번 완료할 때마다 10P가 쌓여요.</p>
+          </div>
+          <a href="#recycle" class="today-link">분석하러 가기 →</a>
+        </article>
+        <a class="grow-card page-link" href="#plant" data-page="plant">
+          <span id="homePlant" class="grow-emoji">🌱</span>
+          <div class="grow-info">
+            <div class="grow-top"><b id="homeLevel">LV.1 새싹</b><small id="homeNext">다음 성장까지 50P</small></div>
+            <div class="progress-track"><span id="homeProgressBar"></span></div>
+            <small>나의 식물 보러 가기 →</small>
+          </div>
+        </a>
+      </section>
+
+      <section class="quick-stats">
+        <article class="stat-card"><span class="stat-icon">♻</span><div><small>지금까지 실천한 횟수</small><strong id="homeCount">0회</strong></div></article>
+        <article class="stat-card"><span class="stat-icon">✿</span><div><small>나의 에코 포인트</small><strong id="homeScore">0 P</strong></div></article>
+        <article class="stat-card"><span class="stat-icon">🌎</span><div><small>추정 탄소 절감량</small><strong id="homeCarbon">0.00 kg</strong></div></article>
+      </section>
+
+      <section class="content-section how-section">
+        <div class="section-heading">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>3단계면 충분해요</h2>
+        </div>
+        <ol class="how-grid">
+          <li><span>1</span><div><h3>사진 올리기</h3><p>버릴 물건 하나를 밝은 곳에서 촬영해요.</p></div></li>
+          <li><span>2</span><div><h3>AI 재질 분석</h3><p>재질과 올바른 배출 방법을 알려드려요.</p></div></li>
+          <li><span>3</span><div><h3>체크하고 적립</h3><p>체크리스트를 완료하면 10P가 쌓이고 식물이 자라요.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="content-section scan-section" id="recycle">
+        <div class="section-heading">
+          <p class="eyebrow">AI RECYCLING SCAN</p>
+          <h2>무엇을 버리려고 하나요?</h2>
+          <p>사진을 업로드하면 AI가 재질을 분석하고 올바른 분리배출 방법을 알려드려요.</p>
+        </div>
+        <div class="scan-layout">
+          <div class="upload-card">
+            <div class="upload-symbol">＋</div>
+            <h3>분리배출할 물건을 촬영해 주세요.</h3>
+            <p>물건 하나가 잘 보이도록 밝은 곳에서 촬영하면 더 좋아요.</p>
+            <label class="upload-label" for="imageInput">사진 선택하기</label>
+            <input type="file" id="imageInput" accept="image/*">
+            <div class="preview-area"><img id="previewImage" alt="업로드한 분리배출 물품 미리보기"></div>
+            <button id="analyzeBtn" class="primary-button full-button" disabled>AI로 재질 분석하기</button>
+            <p id="loadingMessage" class="status-message" aria-live="polite"></p>
+          </div>
+          <aside class="scan-tip">
+            <span class="tip-icon">☘</span>
+            <p class="eyebrow">GOOD TO KNOW</p>
+            <h3>깨끗하게 비우고,<br>재질별로 나누기</h3>
+            <p>내용물을 비우고 이물질을 제거하는 작은 과정이 자원순환의 시작이에요.</p>
+            <div class="tip-line"></div>
+            <small>※ AI 결과는 참고용이에요. 실제 배출 시에는 거주 지역의 분리배출 기준을 확인해 주세요.</small>
+          </aside>
+        </div>
+
+        <div id="resultSection" class="result-section">
+          <div class="result-topline"><span class="eyebrow">ANALYSIS RESULT</span><span class="result-pill">AI 분석 완료</span></div>
+          <div class="result-card">
+            <div><small>분류 결과</small><h2 id="resultName">-</h2><p id="resultConfidence">정확도: -</p></div>
+            <div class="result-stamp">♻</div>
+          </div>
+          <div class="guide-card">
+            <p class="eyebrow">RECYCLING GUIDE</p>
+            <h3>이렇게 분리배출해 주세요.</h3>
+            <p id="resultGuide" class="guide-copy"></p>
+          </div>
+          <div class="checklist-card" id="checklistSection">
+            <div class="checklist-heading">
+              <div><p class="eyebrow">CHECK BEFORE YOU RECYCLE</p><h3>배출 전 체크리스트</h3></div>
+              <span id="checkProgress">0 / 0</span>
+            </div>
+            <p class="muted">모든 항목을 확인하면 오늘의 실천이 기록돼요.</p>
+            <div id="checklist"></div>
+            <button id="completeBtn" class="primary-button full-button" disabled>분리배출 완료하기 · +10P</button>
+            <p id="completeMessage" class="status-message" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section material-section">
+        <div class="section-heading left-heading">
+          <p class="eyebrow">SORT IT RIGHT</p>
+          <h2>재질별 분리배출 가이드</h2>
+          <p>자주 만나는 다섯 가지 재질, 올바른 방법을 확인해 보세요.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-item"><span>♻</span><h3>플라스틱</h3><p>내용물을 비우고 헹군 뒤, 라벨 등 다른 재질을 분리해요.</p></article>
+          <article class="material-item"><span>▤</span><h3>종이</h3><p>테이프와 이물질을 제거하고 젖지 않게 모아 배출해요.</p></article>
+          <article class="material-item"><span>▣</span><h3>캔</h3><p>내용물을 비우고 헹군 뒤 가능한 경우 부피를 줄여요.</p></article>
+          <article class="material-item"><span>◯</span><h3>유리</h3><p>내용물을 비우고 뚜껑을 분리해 병류로 배출해요.</p></article>
+          <article class="material-item"><span>✧</span><h3>기타</h3><p>제품의 재질과 구성품을 확인하고 지역 기준을 따라요.</p></article>
+        </div>
+      </section>
+
+      <section class="content-section faq-section">
+        <div class="section-heading">
+          <p class="eyebrow">CONFUSING ITEMS</p>
+          <h2>이건 어떻게 버리지?</h2>
+          <p>자주 헷갈리는 물건을 모았어요. 세부 기준은 지역마다 다를 수 있어요.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>기름 묻은 피자 상자는 종이인가요?</summary><p>기름이나 음식물이 묻은 부분은 일반쓰레기로, 깨끗한 부분만 잘라 종이로 배출해요.</p></details>
+          <details><summary>영수증은 어떻게 버리나요?</summary><p>감열지로 만든 영수증은 재활용이 어려워 일반쓰레기로 버려요.</p></details>
+          <details><summary>투명 페트병은 따로 버려야 하나요?</summary><p>내용물을 비우고 라벨을 뗀 뒤 압착해 뚜껑을 닫고, 투명 페트병 전용 수거함에 배출해요.</p></details>
+          <details><summary>깨진 유리는 유리로 분류하나요?</summary><p>재활용이 어려워요. 다치지 않게 신문지 등으로 감싸 종량제 봉투에 버리고, 양이 많으면 전용 마대를 이용해요.</p></details>
+          <details><summary>음식물이 지워지지 않는 컵라면 용기는요?</summary><p>씻어도 오염이 남으면 일반쓰레기로 버려요.</p></details>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="calendarPage" data-page="calendar">
+      <section class="subpage-hero">
+        <p class="eyebrow">MY ECO CALENDAR</p>
+        <h1>나의 초록 기록</h1>
+        <p>매일의 작은 실천이 모여 큰 변화를 만들어요.</p>
+      </section>
+      <section class="calendar-wrap">
+        <div class="calendar-card">
+          <div class="calendar-toolbar">
+            <button id="prevMonth" class="month-arrow" aria-label="이전 달">‹</button>
+            <h2 id="calendarMonth">2026년 12월</h2>
+            <button id="nextMonth" class="month-arrow" aria-label="다음 달">›</button>
+          </div>
+          <div class="calendar-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <div class="calendar-legend"><span><i class="legend-dot done"></i> 실천한 날</span><span><i class="legend-dot missed"></i> 아직 실천 기록이 없는 날</span></div>
+        </div>
+        <aside class="calendar-summary">
+          <p class="eyebrow">THIS MONTH</p>
+          <h3>이번 달의 실천</h3>
+          <strong id="monthCount">0일</strong>
+          <p>분리배출을 완료한 날짜예요.</p>
+          <div class="summary-divider"></div>
+          <span>이번 달 적립 포인트</span>
+          <b id="monthPoints">0 P</b>
+        </aside>
+      </section>
+      <p class="calendar-notice">회색 날짜는 해당 날짜에 아직 완료 기록이 없다는 뜻이에요. 미래 날짜는 표시되지 않아요.</p>
+    </section>
+
+    <section class="page" id="plantPage" data-page="plant">
+      <section class="subpage-hero">
+        <p class="eyebrow">MY LITTLE GARDEN</p>
+        <h1>나의 실천으로 자라는 식물</h1>
+        <p>분리배출을 완료할 때마다 식물도 한 뼘씩 자라나요.</p>
+      </section>
+      <section class="plant-page-content">
+        <div class="plant-stage-card">
+          <div class="plant-level-label" id="plantLevelLabel">LEVEL 1 · SEED</div>
+          <div class="big-plant" id="bigPlant" aria-label="현재 레벨의 식물">🌱</div>
+          <h2 id="plantName">작은 새싹</h2>
+          <p id="plantDescription">첫 번째 실천이 작은 생명을 깨웠어요.</p>
+          <div class="plant-progress">
+            <div class="progress-track"><span id="plantProgressBar"></span></div>
+            <small id="plantProgressText">다음 성장까지 50P</small>
+          </div>
+        </div>
+        <div class="growth-guide">
+          <p class="eyebrow">GROWING JOURNEY</p>
+          <h3>함께 자라는 다섯 단계</h3>
+          <div class="growth-steps">
+            <div class="growth-step"><span>🌱</span><b>새싹</b><small>LV.1</small></div>
+            <div class="growth-step"><span>🌿</span><b>어린 잎</b><small>LV.2</small></div>
+            <div class="growth-step"><span>🪴</span><b>작은 화분</b><small>LV.3</small></div>
+            <div class="growth-step"><span>🌳</span><b>푸른 나무</b><small>LV.4</small></div>
+            <div class="growth-step"><span>🌸</span><b>꽃이 핀 나무</b><small>LV.5</small></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="mypagePage" data-page="mypage">
+      <section class="subpage-hero">
+        <p class="eyebrow">MY ECO JOURNEY</p>
+        <h1>나의 친환경 발자국</h1>
+        <p>지금까지 쌓아온 작은 변화를 확인해 보세요.</p>
+      </section>
+      <section class="mypage-content">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">🌱</div>
+          <div class="profile-info">
+            <p class="eyebrow">ECO MEMBER</p>
+            <h2 id="nickname">초록 지킴이</h2>
+            <p id="profileLevel">LEVEL 1 · 새싹 단계</p>
+          </div>
+          <button type="button" id="editName" class="small-button">이름 변경</button>
+        </div>
+
+        <div class="level-card">
+          <div><p class="eyebrow">NEXT LEVEL</p><h3 id="nextLevel">다음 레벨까지 50P</h3></div>
+          <div class="progress-track"><span id="levelProgressBar"></span></div>
+          <small id="levelProgressText">0 / 50 P</small>
+        </div>
+
+        <div class="mypage-stats">
+          <article><small>누적 포인트</small><strong id="ecoScore">0 P</strong></article>
+          <article><small>현재 레벨</small><strong id="ecoLevel">LEVEL 1</strong></article>
+          <article><small>분리배출 횟수</small><strong id="totalCount">0회</strong></article>
+          <article><small>추정 탄소 절감량</small><strong id="totalCarbon">0.00 kg</strong></article>
+        </div>
+
+        <div class="my-grid">
+          <div class="my-card">
+            <p class="eyebrow">LAST 7 DAYS</p>
+            <h3>최근 7일 활동</h3>
+            <p id="streakText" class="streak-text"></p>
+            <div id="weekChart" class="week-chart"></div>
+          </div>
+          <div class="my-card">
+            <p class="eyebrow">BY MATERIAL</p>
+            <h3>재질별 실천</h3>
+            <div id="materialStats"></div>
+          </div>
+        </div>
+
+        <div class="my-card">
+          <p class="eyebrow">MY BADGES</p>
+          <h3>나의 배지 <span id="badgeCount" class="badge-count"></span></h3>
+          <div id="badgeList" class="badge-list"></div>
+        </div>
+
+        <div class="history-card">
+          <p class="eyebrow">MY ECO HISTORY</p>
+          <h3>나의 실천 기록</h3>
+          <ul id="ecoHistory"></ul>
+          <button type="button" id="moreHistory" class="small-button more-button" hidden></button>
+        </div>
+        <a href="#recycle" class="primary-button full-button page-link" data-page="home">분리배출 하러 가기 →</a>
+        <p class="data-note">나의 기록은 현재 사용 중인 브라우저에 저장돼요. 브라우저 데이터 삭제 또는 다른 기기 이용 시 기록이 이어지지 않을 수 있어요.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-logo" href="#home">✳ 쏙싹</a>
+    <p>쏙 버리면, 싹 자란다.</p>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a class="page-link" href="#home">홈</a>
+      <a class="page-link" href="#calendar">달력</a>
+      <a class="page-link" href="#plant">나의 식물</a>
+      <a class="page-link" href="#mypage">마이페이지</a>
+    </nav>
+    <div class="company-info">
+      <strong>민서컴퍼니</strong>
+      <span>서비스명 쏙싹 · 기획 및 제작 민서컴퍼니</span>
+      <span>AI 분석 결과는 참고용이며, 실제 배출은 거주 지역의 기준을 따라 주세요.</span>
+    </div>
+    <small>© 2026 MINSEO COMPANY. All rights reserved.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
